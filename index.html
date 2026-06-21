@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nina Spa Urbano — Masajes, Uñas & Tratamientos | Centro, Córdoba</title>
+  <meta name="description" content="Nina Spa Urbano en el Centro de Córdoba. Masajes relajantes, depilación, uñas y tratamientos con aparatos de última generación. Marce te espera. 4.5 estrellas en Google." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --p:    #8468B0;
+      --pd:   #5A4080;
+      --plt:  #D4BEEA;
+      --acc:  #EAE0F5;
+      --dark: #1A1228;
+      --dk2:  #241A38;
+      --ivory:#FAFAF8;
+      --cream:#F2EEF8;
+      --white:#FFFFFF;
+      --wa:   #25D366;
+      --gold: #C9A24B;
+      --r:    18px;
+      --sf:   'Fraunces', Georgia, serif;
+      --ss:   'Outfit', Arial, sans-serif;
+    }
+    
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--ss); background: var(--ivory); color: var(--dark); line-height: 1.7; overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    h1,h2,h3 { font-family: var(--sf); }
+
+    .topbar { background: linear-gradient(90deg,var(--pd),var(--p)); color:#fff; text-align:center; font-size:.82rem; letter-spacing:.06em; padding:.5rem 1rem; position:fixed; top:0; left:0; width:100%; z-index:120; }
+    .topbar a { font-weight:600; text-decoration:underline; text-underline-offset:3px; color:#fff; }
+    .topbar .dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,0.7); margin-right:6px; animation:blink 1.6s ease infinite; }
+    @keyframes blink { 50%{opacity:.35} }
+
+    nav { position:fixed; top:34px; left:0; width:100%; background:rgba(250,250,248,0.93); backdrop-filter:blur(14px); z-index:110; padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:66px; border-bottom:1px solid rgba(0,0,0,.08); transition:box-shadow .3s; }
+    nav.scrolled { box-shadow:0 8px 30px rgba(0,0,0,.10); }
+    .nav-logo { font-family:var(--sf); font-size:1.5rem; font-weight:600; letter-spacing:.1em; color:var(--pd); line-height:1.1; }
+    .nav-logo span { display:block; font-family:var(--ss); font-size:.58rem; letter-spacing:.3em; text-transform:uppercase; color:var(--p); font-weight:500; }
+    .nav-links { display:flex; gap:2rem; list-style:none; align-items:center; }
+    .nav-links a { font-size:.84rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--dark); transition:color .2s; }
+    .nav-links a:hover { color:var(--p); }
+    .nav-cta { background:var(--pd)!important; color:var(--white)!important; padding:.55rem 1.4rem; border-radius:40px; transition:all .25s!important; }
+    .nav-cta:hover { background:var(--p)!important; transform:translateY(-1px); }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:8px; }
+    .hamburger span { width:24px; height:2px; background:var(--dark); border-radius:2px; }
+
+    .hero { min-height:100svh; display:flex; align-items:center; padding:9rem 2rem 5rem; position:relative; color:var(--ivory); }
+    .hero::after { content:''; position:absolute; inset:auto 0 0 0; height:120px; background:linear-gradient(to top,var(--ivory),transparent); }
+    .hero-inner { max-width:1100px; margin:0 auto; width:100%; position:relative; z-index:2; }
+    .hero-tag { display:inline-flex; align-items:center; gap:.6rem; font-size:.72rem; font-weight:600; letter-spacing:.32em; text-transform:uppercase; color:var(--plt); margin-bottom:1.6rem; border:1px solid rgba(255,255,255,.25); border-radius:40px; padding:.45rem 1.1rem; backdrop-filter:blur(4px); }
+    .hero h1 { font-size:clamp(2.7rem,6.5vw,5rem); font-weight:400; line-height:1.08; margin-bottom:1.4rem; max-width:18ch; }
+    .hero h1 em { font-style:italic; color:var(--plt); }
+    .hero-sub { font-size:1.1rem; font-weight:300; color:rgba(250,250,248,.85); max-width:520px; margin-bottom:2.4rem; }
+    .hero-ctas { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; margin-bottom:1.1rem; }
+    .btn { display:inline-flex; align-items:center; gap:.6rem; padding:1rem 2.1rem; border-radius:50px; font-family:var(--ss); font-size:.9rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; transition:transform .2s,box-shadow .2s,background .2s; cursor:pointer; border:none; }
+    .btn-wa { background:var(--wa); color:#fff; box-shadow:0 10px 30px rgba(37,211,102,.35); }
+    .btn-wa:hover { transform:translateY(-3px); box-shadow:0 16px 40px rgba(37,211,102,.45); }
+    .btn-ghost { border:1.5px solid rgba(250,250,248,.5); color:var(--ivory); background:transparent; }
+    .btn-ghost:hover { background:rgba(255,255,255,.12); transform:translateY(-3px); }
+    .hero-micro { font-size:.8rem; color:rgba(250,250,248,.6); margin-bottom:2.6rem; }
+    .hero-proof { display:inline-flex; align-items:center; gap:1rem; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.18); backdrop-filter:blur(8px); padding:.7rem 1.4rem .7rem 1rem; border-radius:60px; }
+    .hero-proof-text { font-size:.82rem; line-height:1.45; }
+    .hero-proof-text .stars { color:var(--gold); letter-spacing:2px; font-size:.9rem; }
+    .scroll-hint { position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); width:26px; height:42px; border:2px solid rgba(250,250,248,.4); border-radius:20px; z-index:2; }
+    .scroll-hint::before { content:''; position:absolute; top:7px; left:50%; width:4px; height:9px; background:var(--plt); border-radius:4px; transform:translateX(-50%); animation:scrollAnim 1.8s ease infinite; }
+    @keyframes scrollAnim { 0%{opacity:1;top:7px} 70%{opacity:0;top:20px} 100%{opacity:0} }
+
+    .marquee { background:var(--dk2); color:var(--plt); overflow:hidden; padding:.95rem 0; }
+    .marquee-track { display:flex; gap:3.5rem; width:max-content; animation:marquee 32s linear infinite; }
+    .marquee span { font-size:.82rem; letter-spacing:.22em; text-transform:uppercase; white-space:nowrap; display:flex; align-items:center; gap:3.5rem; }
+    .marquee i { color:var(--p); font-style:normal; }
+    @keyframes marquee { to{transform:translateX(-50%)} }
+
+    section { padding:6.5rem 2rem; }
+    .container { max-width:1100px; margin:0 auto; }
+    .section-label { font-size:.72rem; font-weight:600; letter-spacing:.34em; text-transform:uppercase; color:var(--p); margin-bottom:.9rem; }
+    .section-title { font-size:clamp(2rem,4.4vw,3.1rem); font-weight:400; color:var(--dark); margin-bottom:1.2rem; line-height:1.15; }
+    .section-title em { font-style:italic; color:var(--pd); }
+    .section-intro { font-size:1.02rem; font-weight:300; color:var(--dark); opacity:.75; max-width:560px; margin-bottom:3.5rem; }
+
+    .pillars { background:var(--cream); padding:4.5rem 2rem 3rem; }
+    .pillars-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1.4rem; max-width:1100px; margin:0 auto; }
+    .pillar { background:var(--white); border:1px solid rgba(0,0,0,.08); border-radius:var(--r); padding:1.8rem 1.5rem; text-align:center; transition:transform .25s,box-shadow .25s; }
+    .pillar:hover { transform:translateY(-5px); box-shadow:0 18px 40px rgba(0,0,0,.10); }
+    .pillar-icon { font-size:2rem; margin-bottom:.7rem; }
+    .pillar h3 { font-family:var(--ss); letter-spacing:.1em; text-transform:uppercase; font-size:.8rem; font-weight:600; color:var(--pd); margin-bottom:.4rem; }
+    .pillar p { font-size:.86rem; font-weight:300; opacity:.75; line-height:1.55; }
+
+    #servicios { background:var(--white); }
+    .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.6rem; }
+    .service-card { position:relative; background:var(--ivory); border-radius:var(--r); padding:2.2rem 2rem 1.8rem; border:1px solid rgba(0,0,0,.10); transition:transform .25s,box-shadow .25s,border-color .25s; display:flex; flex-direction:column; }
+    .service-card:hover { transform:translateY(-6px); box-shadow:0 22px 50px rgba(0,0,0,.12); border-color:var(--p); }
+    .service-badge { position:absolute; top:-12px; right:18px; background:var(--gold); color:#fff; font-size:.66rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; padding:.3rem .85rem; border-radius:30px; box-shadow:0 6px 16px rgba(201,162,75,.4); }
+    .service-icon { font-size:2.1rem; margin-bottom:1rem; }
+    .service-card h3 { font-size:1.35rem; font-weight:500; color:var(--pd); margin-bottom:.5rem; }
+    .service-card p { font-size:.92rem; font-weight:300; opacity:.78; margin-bottom:1.4rem; flex:1; }
+    .service-link { display:inline-flex; align-items:center; gap:.5rem; font-size:.8rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--pd); transition:gap .2s,color .2s; }
+    .service-link:hover { gap:.9rem; color:var(--p); }
+
+    #nosotros { background:linear-gradient(160deg,var(--cream),var(--acc) 160%); }
+    .about-grid { display:grid; grid-template-columns:1fr 1.05fr; gap:4.5rem; align-items:center; }
+    .about-img { border-radius:var(--r); overflow:hidden; aspect-ratio:4/5; position:relative; box-shadow:0 30px 70px rgba(0,0,0,.18); }
+    .about-img img { width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+    .about-img:hover img { transform:scale(1.04); }
+    .about-float { position:absolute; bottom:1.2rem; left:1.2rem; right:1.2rem; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-radius:14px; padding:.9rem 1.2rem; display:flex; align-items:center; gap:.8rem; font-size:.84rem; box-shadow:0 10px 30px rgba(0,0,0,.12); }
+    .about-float .stars { color:var(--gold); letter-spacing:1.5px; }
+    .about-text p { margin-bottom:1rem; font-weight:300; opacity:.85; }
+    .about-stat { display:flex; gap:2.8rem; margin-top:2.4rem; }
+    .stat-num { font-family:var(--sf); font-size:2.7rem; font-weight:500; color:var(--pd); line-height:1; }
+    .stat-label { font-size:.72rem; font-weight:500; letter-spacing:.12em; text-transform:uppercase; opacity:.6; margin-top:.3rem; }
+
+    #reseñas { background:var(--dark); color:var(--cream); position:relative; overflow:hidden; }
+    #reseñas::before { content:'✦'; position:absolute; font-size:26rem; color:rgba(255,255,255,.04); top:-6rem; right:-5rem; pointer-events:none; }
+    #reseñas .section-title { color:var(--cream); }
+    #reseñas .section-intro { color:var(--plt); opacity:.85; }
+    .reviews-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+    .review-card { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); border-radius:var(--r); padding:1.9rem; transition:transform .25s,background .25s; }
+    .review-card:hover { transform:translateY(-5px); background:rgba(255,255,255,.09); }
+    .review-stars { color:var(--gold); font-size:1rem; letter-spacing:2.5px; margin-bottom:1rem; }
+    .review-text { font-family:var(--sf); font-style:italic; font-size:1rem; font-weight:300; opacity:.9; margin-bottom:1.3rem; line-height:1.6; }
+    .review-author { font-size:.74rem; font-weight:500; letter-spacing:.12em; text-transform:uppercase; opacity:.5; }
+    .reviews-cta { text-align:center; margin-top:3.2rem; }
+    .g-badge { display:inline-flex; align-items:center; gap:.7rem; background:#fff; color:var(--dark); border-radius:60px; padding:.85rem 1.8rem; font-weight:600; font-size:.88rem; box-shadow:0 12px 36px rgba(0,0,0,.3); transition:transform .2s; }
+    .g-badge:hover { transform:translateY(-3px); }
+
+    #pasos { background:var(--white); }
+    .steps-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:2rem; }
+    .step { padding:2.2rem 1.8rem; background:var(--ivory); border-radius:var(--r); border:1px solid rgba(0,0,0,.08); }
+    .step-num { font-family:var(--sf); font-size:3.2rem; font-weight:300; font-style:italic; color:var(--plt); line-height:1; margin-bottom:.8rem; }
+    .step h3 { font-size:1.2rem; font-weight:500; color:var(--pd); margin-bottom:.4rem; }
+    .step p { font-size:.9rem; font-weight:300; opacity:.75; }
+
+    #faq { background:var(--cream); }
+    .faq-list { max-width:760px; }
+    .faq-item { background:var(--white); border:1px solid rgba(0,0,0,.10); border-radius:14px; margin-bottom:.9rem; overflow:hidden; }
+    .faq-q { width:100%; text-align:left; background:none; border:none; cursor:pointer; padding:1.2rem 1.5rem; font-family:var(--ss); font-size:1rem; font-weight:500; color:var(--dark); display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    .faq-q::after { content:'+'; font-size:1.5rem; color:var(--p); transition:transform .3s; flex-shrink:0; }
+    .faq-item.open .faq-q::after { transform:rotate(45deg); }
+    .faq-a { max-height:0; overflow:hidden; transition:max-height .35s ease; }
+    .faq-a p { padding:0 1.5rem 1.3rem; font-size:.93rem; font-weight:300; opacity:.8; }
+
+    .final-cta { color:var(--ivory); text-align:center; padding:7rem 2rem; }
+    .final-cta h2 { font-size:clamp(2.2rem,5vw,3.6rem); font-weight:400; line-height:1.15; margin-bottom:1.2rem; }
+    .final-cta h2 em { font-style:italic; color:var(--plt); }
+    .final-cta p { font-weight:300; opacity:.85; max-width:480px; margin:0 auto 2.4rem; }
+
+    #contacto { background:var(--ivory); }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .contact-item { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.5rem; }
+    .contact-icon { font-size:1.3rem; margin-top:2px; }
+    .contact-item strong { display:block; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--p); margin-bottom:2px; font-weight:600; }
+    .contact-item span { font-size:.96rem; }
+    .contact-card { background:var(--white); border-radius:var(--r); padding:2.4rem; border:1px solid rgba(0,0,0,.10); box-shadow:0 20px 50px rgba(0,0,0,.07); }
+    .contact-card h3 { font-size:1.5rem; font-weight:500; color:var(--pd); margin-bottom:.6rem; }
+    .contact-card > p { font-size:.92rem; font-weight:300; opacity:.75; margin-bottom:1.6rem; }
+    .contact-card .btn { width:100%; justify-content:center; margin-bottom:.8rem; }
+    .btn-call { background:var(--white); color:var(--pd); border:1.5px solid var(--pd); }
+    .btn-call:hover { background:var(--pd); color:#fff; transform:translateY(-2px); }
+    .contact-note { text-align:center; font-size:.78rem; opacity:.6; }
+
+    .map-section { padding:0; }
+    .map-section iframe { width:100%; height:400px; border:0; display:block; filter:saturate(.9); }
+
+    footer { background:var(--dark); color:var(--cream); padding:3rem 2rem; text-align:center; }
+    .footer-logo { font-family:var(--sf); font-size:1.5rem; letter-spacing:.14em; color:var(--plt); margin-bottom:.5rem; }
+    footer p { font-size:.78rem; opacity:.45; }
+
+    .wa-float { position:fixed; bottom:1.8rem; right:1.8rem; background:var(--wa); color:white; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(37,211,102,.45); z-index:200; transition:transform .2s; animation:wapulse 2.8s ease infinite; }
+    .wa-float:hover { animation:none; transform:scale(1.1); }
+    @keyframes wapulse { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.45),0 0 0 0 rgba(37,211,102,.4)} 60%{box-shadow:0 4px 20px rgba(37,211,102,.45),0 0 0 14px rgba(37,211,102,0)} }
+    .wa-tip { position:fixed; bottom:2.4rem; right:6.6rem; z-index:200; background:#fff; color:var(--dark); font-size:.84rem; font-weight:500; padding:.7rem 1.1rem; border-radius:14px 14px 4px 14px; box-shadow:0 10px 36px rgba(0,0,0,.18); opacity:0; transform:translateY(8px); pointer-events:none; transition:opacity .4s,transform .4s; max-width:220px; line-height:1.4; }
+    .wa-tip.show { opacity:1; transform:none; }
+    .sticky-bar { position:fixed; bottom:0; left:0; width:100%; z-index:190; display:none; }
+    .sticky-bar a { flex:1; text-align:center; padding:1rem .5rem; font-size:.82rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    .sticky-bar .s-wa { background:var(--wa); color:#fff; }
+    .sticky-bar .s-call { background:var(--dark); color:#fff; }
+    .reveal { opacity:0; transform:translateY(26px); transition:opacity .6s ease,transform .6s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+    @media(max-width:860px){.about-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem}.about-img{aspect-ratio:16/10}}
+    @media(max-width:768px){
+      .nav-links{display:none}.hamburger{display:flex}
+      .nav-links.open{display:flex;flex-direction:column;align-items:flex-start;position:absolute;top:66px;left:0;width:100%;background:var(--ivory);padding:1.5rem 2rem;border-bottom:1px solid var(--plt);gap:1.2rem;box-shadow:0 20px 40px rgba(0,0,0,.1)}
+      section{padding:4.5rem 1.4rem}.hero{padding:8rem 1.4rem 6rem}
+      .hero-ctas .btn{width:100%;justify-content:center}
+      .sticky-bar{display:flex}.wa-float,.wa-tip{display:none}body{padding-bottom:52px}.scroll-hint{display:none}
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar"><span class="dot"></span>Turnos disponibles esta semana · <a href="https://wa.me/543514221084?text=Hola%21+Vi+la+web+de+Nina+Spa+Urbano+y+quisiera+reservar+un+turno" target="_blank">Reservá el tuyo →</a></div>
+
+<nav>
+  <div class="nav-logo">Nina Spa Urbano<span>Masajes · Uñas · Tratamientos · Centro</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#reseñas">Reseñas</a></li>
+    <li><a href="#faq">Preguntas</a></li>
+    <li><a href="https://wa.me/543514221084?text=Hola%21+Vi+la+web+de+Nina+Spa+Urbano+y+quisiera+reservar+un+turno" target="_blank" class="nav-cta">Reservar turno</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="hero" id="inicio" style="background:linear-gradient(110deg,rgba(0,0,0,.93) 0%,rgba(0,0,0,.78) 45%,rgba(0,0,0,.4) 100%),url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1800&q=80') center/cover no-repeat;">
+  <div class="hero-inner">
+    <p class="hero-tag">✦ 4.5 estrellas · 27 reseñas en Google</p>
+    <h1>Tu pausa perfecta <em>en el centro de Córdoba</em></h1>
+    <p class="hero-sub">Masajes relajantes, depilación, uñas y tratamientos estéticos con aparatos de última generación. Marce te atiende con profesionalismo y precios accesibles.</p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/543514221084?text=Hola%21+Vi+la+web+de+Nina+Spa+Urbano+y+quisiera+reservar+un+turno" target="_blank" class="btn btn-wa">💬 Reservar por WhatsApp</a>
+      <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+    </div>
+    <p class="hero-micro">Respondemos en minutos · Precios muy accesibles · Aparatología de última generación</p>
+    <div class="hero-proof">
+      <div class="hero-proof-text">
+        <span class="stars">★★★★</span><br>
+        <strong>Marce</strong>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"></div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span><i>✦</i> Masajes Relajantes <i>✦</i> Depilación <i>✦</i> Uñas <i>✦</i> Aparatología última generación <i>✦</i> Centro de Córdoba <i>✦</i> Marce es lo más <i>✦</i> Precios accesibles</span>
+    <span><i>✦</i> Masajes Relajantes <i>✦</i> Depilación <i>✦</i> Uñas <i>✦</i> Aparatología última generación <i>✦</i> Centro de Córdoba <i>✦</i> Marce es lo más <i>✦</i> Precios accesibles</span>
+  </div>
+</div>
+
+<div class="pillars">
+  <div class="pillars-grid">
+    <div class="pillar"><div class="pillar-icon">💜</div><h3>Marce es lo más</h3><p>Su profesionalismo y carisma hacen que cada visita sea memorable. Las clientas no paran de volver</p></div>
+<div class="pillar"><div class="pillar-icon">⚡</div><h3>Aparatología moderna</h3><p>Equipos de última generación para mejores resultados en cada sesión de tratamiento</p></div>
+<div class="pillar"><div class="pillar-icon">💰</div><h3>Precios muy accesibles</h3><p>Excelente calidad y atención a precios que están al alcance de todas sin excusas</p></div>
+<div class="pillar"><div class="pillar-icon">📍</div><h3>Ubicación céntrica</h3><p>En pleno Centro de Córdoba, en un pasaje tranquilo y fácil de encontrar desde cualquier barrio</p></div>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="container">
+    <p class="section-label">Lo que hacemos</p>
+    <h2 class="section-title">Todo lo que necesitás <em>en un solo lugar</em></h2>
+    <p class="section-intro">Masajes, depilación, uñas y tratamientos con aparatología. Un spa urbano completo en pleno centro de Córdoba.</p>
+    <div class="services-grid">
+      
+      <div class="service-card">
+        <div class="service-badge">⭐ Más pedido</div>
+        <div class="service-icon">💆</div>
+        <h3>Masajes Relajantes</h3>
+        <p>Masajes profesionales que reducen el estrés, relajan la musculatura y te dejan renovada desde la primera sesión.</p>
+        <a class="service-link" target="_blank" href="https://wa.me/543514221084?text=Hola%21%20Quiero%20reservar%20Masajes%20Relajantes%20en%20Nina%20Spa%20Urbano">Reservar este tratamiento →</a>
+      </div>
+      <div class="service-card">
+        
+        <div class="service-icon">💅</div>
+        <h3>Uñas</h3>
+        <p>Manicuría, esmaltado semipermanente y diseño de uñas con productos de calidad y técnica impecable.</p>
+        <a class="service-link" target="_blank" href="https://wa.me/543514221084?text=Hola%21%20Quiero%20reservar%20U%C3%B1as%20en%20Nina%20Spa%20Urbano">Reservar este tratamiento →</a>
+      </div>
+      <div class="service-card">
+        
+        <div class="service-icon">✨</div>
+        <h3>Depilación</h3>
+        <p>Depilación con cera o técnicas avanzadas para piel suave y sin irritaciones. Servicio rápido y efectivo.</p>
+        <a class="service-link" target="_blank" href="https://wa.me/543514221084?text=Hola%21%20Quiero%20reservar%20Depilaci%C3%B3n%20en%20Nina%20Spa%20Urbano">Reservar este tratamiento →</a>
+      </div>
+      <div class="service-card">
+        
+        <div class="service-icon">⚡</div>
+        <h3>Tratamientos con Aparatología</h3>
+        <p>Tratamientos estéticos con equipos de última generación para resultados visibles y duraderos en cuerpo y rostro.</p>
+        <a class="service-link" target="_blank" href="https://wa.me/543514221084?text=Hola%21%20Quiero%20reservar%20Tratamientos%20con%20Aparatolog%C3%ADa%20en%20Nina%20Spa%20Urbano">Reservar este tratamiento →</a>
+      </div>
+      <div class="service-card">
+        
+        <div class="service-icon">🌿</div>
+        <h3>Tratamientos Estéticos</h3>
+        <p>Variedad de tratamientos corporales y faciales adaptados a tus necesidades. Consultanos por el que más te interesa.</p>
+        <a class="service-link" target="_blank" href="https://wa.me/543514221084?text=Hola%21%20Quiero%20reservar%20Tratamientos%20Est%C3%A9ticos%20en%20Nina%20Spa%20Urbano">Reservar este tratamiento →</a>
+      </div>
+      <div class="service-card">
+        
+        <div class="service-icon">🏙️</div>
+        <h3>Spa Urbano Completo</h3>
+        <p>Combiná masajes, uñas y tratamientos en una sola visita. El spa urbano del centro que te da todo lo que necesitás.</p>
+        <a class="service-link" target="_blank" href="https://wa.me/543514221084?text=Hola%21%20Quiero%20reservar%20Spa%20Urbano%20Completo%20en%20Nina%20Spa%20Urbano">Reservar este tratamiento →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="nosotros">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&q=80" alt="Nina Spa Urbano" loading="lazy" />
+        <div class="about-float">
+          <span class="stars">★★★★</span>
+          <span><strong>4.5</strong> · 27 reseñas en Google</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="section-label">Quiénes somos</p>
+        <h2 class="section-title">Un spa urbano <em>con Marce al frente</em></h2>
+        <p>Nina Spa Urbano está en Mariano Fragueiro 11 Local 9, en el corazón del Centro de Córdoba. Al frente está Marce, una profesional que conquista a cada clienta con su trato personalizado y su conocimiento.</p>
+        <p>Los precios accesibles y la atención de primera son lo que más destacan quienes visitan el spa. 'Marce es una profesional de primera' y 'Barato y muy buena atención' son frases que se repiten en las reseñas.</p>
+        <div class="about-stat">
+          <div class="stat-box"><div class="stat-num">27</div><div class="stat-label">Reseñas en Google</div></div><div class="stat-box"><div class="stat-num">4.5</div><div class="stat-label">Estrellas promedio</div></div><div class="stat-box"><div class="stat-num">100%</div><div class="stat-label">Recomendada</div></div>
+        </div>
+        <div style="margin-top:2.2rem;"><a href="https://wa.me/543514221084?text=Hola%21+Vi+la+web+de+Nina+Spa+Urbano+y+quisiera+reservar+un+turno" target="_blank" class="btn btn-wa">💬 Quiero mi turno</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reseñas">
+  <div class="container">
+    <p class="section-label">Lo que dicen las clientas</p>
+    <h2 class="section-title">27 reseñas · <em>4.5 estrellas</em></h2>
+    <p class="section-intro">Clientas de toda Córdoba y hasta de otras provincias que eligieron a Marce y no se arrepintieron.</p>
+    <div class="reviews-grid">
+      
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Excelente atención y lugar!!! Siempre Marce es lo más!!! Me hago todo acá!!!!"</p>
+        <div class="review-author">— Lorena Brunetti</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Excelente atención, la esteticista es excelente, los precios son muy buenos en relación con la excelente calidad de atención y el profesionalismo. Aparatos de última generación."</p>
+        <div class="review-author">— Laura Leticia Lopez</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Vine de San Juan de vacaciones, me habían recomendado este spa para masajes. La verdad muy conforme y recomendable. Barato y muy buena atención, lindo lugar."</p>
+        <div class="review-author">— Jorge Alberto Albertoli</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Trato personalizado, ágil y de confianza."</p>
+        <div class="review-author">— Lucina Alvarez</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Marce es una profesional de primera!"</p>
+        <div class="review-author">— Marina Arroqui</div>
+      </div>
+      <div class="review-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1rem;">
+        <p class="review-text" style="margin:0;">¿Querés ser la próxima?</p>
+        <a href="https://wa.me/543514221084?text=Hola%21+Vi+la+web+de+Nina+Spa+Urbano+y+quisiera+reservar+un+turno" target="_blank" class="btn btn-wa" style="padding:.8rem 1.6rem;">💬 Reservar ahora</a>
+      </div>
+    </div>
+    <div class="reviews-cta">
+      <a href="https://www.google.com/maps/search/Nina%20Spa%20Urbano/@-31.4129382,-64.1935301,17z" target="_blank" class="g-badge">
+        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.2 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.2 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.7l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+        Ver las 27 reseñas en Google
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="pasos">
+  <div class="container">
+    <p class="section-label">Así de simple</p>
+    <h2 class="section-title">Reservar tu turno lleva <em>menos de un minuto</em></h2>
+    <p class="section-intro">Sin complicaciones. Escribinos y coordinamos en minutos.</p>
+    <div class="steps-grid">
+      <div class="step"><div class="step-num">01</div><h3>Elegí tu servicio</h3><p>Masaje, uñas, depilación o tratamiento. Contanos qué querés y te orientamos.</p></div><div class="step"><div class="step-num">02</div><h3>Elegí tu horario</h3><p>Coordinamos el día y hora que mejor te quede según la disponibilidad de Marce.</p></div><div class="step"><div class="step-num">03</div><h3>Llegás y te mimás</h3><p>Local 9 en Mariano Fragueiro 11. Marce te recibe y te cuida como siempre.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <p class="section-label">Preguntas frecuentes</p>
+    <h2 class="section-title">¿Tenés dudas? <em>Te las resolvemos</em></h2>
+    <p class="section-intro">Lo que más nos consultan antes del primer turno.</p>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q">¿Dónde está exactamente el Local 9?</button><div class="faq-a"><p>El spa está en Mariano Fragueiro 11, Local 9, en el Centro de Córdoba. Es en un pasaje o galería, así que buscá bien el Local 9 cuando llegues. Podés ver el mapa al final de la página.</p></div></div><div class="faq-item"><button class="faq-q">¿Los precios son accesibles?</button><div class="faq-a"><p>Sí, es uno de los puntos más destacados por las clientas. Los precios son muy accesibles con una calidad de atención y profesionalismo que supera las expectativas.</p></div></div><div class="faq-item"><button class="faq-q">¿Puedo combinar más de un servicio?</button><div class="faq-a"><p>Sí, podés combinar masaje, uñas, depilación y tratamientos en una misma visita. Avisanos al reservar para organizar bien el tiempo.</p></div></div><div class="faq-item"><button class="faq-q">¿Tienen aparatos para tratamientos corporales?</button><div class="faq-a"><p>Sí, cuentan con aparatología de última generación para tratamientos corporales y faciales, tal como destacan las reseñas de Google.</p></div></div><div class="faq-item"><button class="faq-q">¿Atienden todos los días?</button><div class="faq-a"><p>Atienden jueves a sábado de 10:00 a 19:00. Escribinos para confirmar disponibilidad según el día que mejor te quede.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" style="background:linear-gradient(120deg,rgba(0,0,0,.96),rgba(0,0,0,.80)),url('https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=1600&q=80') center/cover no-repeat;">
+  <h2>Relajate y date <em>los mimos que merecés</em></h2>
+  <p>Nina Spa Urbano: la pausa que necesitás, en el corazón del Centro de Córdoba, con Marce al frente.</p>
+  <a href="https://wa.me/543514221084?text=Hola%21+Vi+la+web+de+Nina+Spa+Urbano+y+quisiera+reservar+un+turno" target="_blank" class="btn btn-wa">💬 Reservar mi turno ahora</a>
+</section>
+
+<section id="contacto">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="section-label">Contacto</p>
+        <h2 class="section-title">Encontranos <em>acá</em></h2>
+        <div class="contact-item"><span class="contact-icon">📍</span><div><strong>Dirección</strong><span>Mariano Fragueiro 11, Local 9 · Centro · Córdoba Capital</span></div></div>
+        <div class="contact-item"><span class="contact-icon">📞</span><div><strong>Teléfono / WhatsApp</strong><span><a href="tel:+543514221084" style="color:var(--dark);">0351 422-1084</a></span></div></div>
+        <div class="contact-item"><span class="contact-icon">🕐</span><div><strong>Horarios</strong><span>Jueves a viernes: 10:00 – 19:00<br>Sábados: 10:00 – 17:00</span></div></div>
+      </div>
+      <div class="contact-card">
+        <h3>Reservá tu turno</h3>
+        <p>Escribinos por WhatsApp o llamanos. Respondemos en minutos.</p>
+        <a href="https://wa.me/543514221084?text=Hola%21+Vi+la+web+de+Nina+Spa+Urbano+y+quisiera+reservar+un+turno" target="_blank" class="btn btn-wa">💬 Escribir por WhatsApp</a>
+        <a href="tel:+543514221084" class="btn btn-call">📞 Llamar</a>
+        <p class="contact-note">Respondemos en horario de atención</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="map-section">
+  <iframe src="https://maps.google.com/maps?q=-31.4129382,-64.1935301&output=embed&z=16" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Nina Spa Urbano"></iframe>
+</section>
+
+<footer>
+  <div class="footer-logo">NINA SPA URBANO</div>
+  <p>Mariano Fragueiro 11, Local 9 · Centro · Córdoba Capital</p>
+  <p style="margin-top:.5rem;">© 2026 Nina Spa Urbano · Todos los derechos reservados</p>
+</footer>
+
+<div class="wa-tip" id="waTip">💜 ¿Querés relajarte? Reservá tu masaje con Marce</div>
+<a class="wa-float" href="https://wa.me/543514221084?text=Hola%21+Quisiera+consultar+por+un+turno+en+Nina+Spa+Urbano" target="_blank" title="Escribinos por WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.524 5.849L.057 23.885a.5.5 0 0 0 .608.633l6.193-1.623A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.813 9.813 0 0 1-5.032-1.383l-.36-.214-3.733.979.997-3.645-.236-.373A9.818 9.818 0 0 1 2.182 12c0-5.413 4.405-9.818 9.818-9.818 5.413 0 9.818 4.405 9.818 9.818 0 5.413-4.405 9.818-9.818 9.818z"/></svg></a>
+<div class="sticky-bar">
+  <a class="s-call" href="tel:+543514221084">📞 Llamar</a>
+  <a class="s-wa" href="https://wa.me/543514221084?text=Hola%21+Vi+la+web+de+Nina+Spa+Urbano+y+quisiera+reservar+un+turno" target="_blank">💬 Reservar por WhatsApp</a>
+</div>
+
+<script>
+  function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}
+  document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+  const _nav=document.querySelector('nav');
+  window.addEventListener('scroll',()=>_nav.classList.toggle('scrolled',window.scrollY>50),{passive:true});
+  const _obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');_obs.unobserve(e.target);}});},{threshold:0.12,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.service-card,.review-card,.pillar,.step,.faq-item,.about-text,.about-img,.contact-item,.contact-card,.stat-box,.section-title,.section-intro,.hero-proof').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%3)*0.08+'s';_obs.observe(el);});
+  function _count(el){const txt=el.textContent.trim();const num=parseFloat(txt);if(!num)return;const suf=txt.replace(/[\d.]/g,'');const isF=txt.includes('.');let cur=0;const t=setInterval(()=>{cur=Math.min(cur+num/60,num);el.textContent=(isF?cur.toFixed(1):Math.floor(cur))+suf;if(cur>=num)clearInterval(t);},25);}
+  const _cobs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting&&!e.target._d){e.target._d=true;_count(e.target);}});},{threshold:0.5});
+  document.querySelectorAll('.stat-num').forEach(el=>_cobs.observe(el));
+  document.querySelectorAll('.faq-q').forEach(btn=>{btn.addEventListener('click',()=>{const item=btn.parentElement;const ans=item.querySelector('.faq-a');const open=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-a').style.maxHeight=null;});if(!open){item.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px';}})});
+  setTimeout(()=>{const tip=document.getElementById('waTip');tip.classList.add('show');setTimeout(()=>tip.classList.remove('show'),7000);},4000);
+</script>
+<script data-goatcounter="https://mtv18.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
